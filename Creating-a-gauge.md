@@ -71,3 +71,40 @@ Factory gauges are really fancy, they provide every connection available
 - Numbers, they read the numbers connections coming in, sum them and set that as threshold
 - Redstone, they read that to lock/unlock the gauge
 - String, they read that to update the address dynamically
+
+# How to read connections
+One important thing is how to read connections. There's already builtin methods for that so that it simplifies the process of gathering ALL the pointing gauges, links and extra coming in (not only gauges can be connected to gauges, but also other stuff!)
+
+## `getAllValues(...)`
+This method will gather a list of all values from inputs, but let's make an example to understand it
+
+```java
+private void myFunc() {
+  List<Boolean> inputs = getAllValues(DeployerPanelConnections.REDSTONE.get());
+  //[...]
+}
+```
+
+We now have a list of all incoming redstone sources... but **WAIT!**
+```java
+private void myFunc() {
+  //[List<Boolean> inputs =...]
+  if(inputs == null) return; //Always check for null!
+}
+```
+
+If the list is NULL (not empty), it means something went wrong with the reading. It might be because of invalid sources or unloaded chunks, and in this case we should NOT use this data nor update ours, to wait for correct data to arrive another time. Imagine your super-computer built with gauges changes data randomly because a chunk is unloaded... very bad!
+
+### What is in the list?
+In the list are all the values that:
+- Provide redstone
+- Are currently in redstone connection mode cycle
+
+## `getAllValuesWithSource(...)`
+This method is exactly the same as the other one, but returns a `List<ConnectionValue<T>>` instead of a `List<T>`... why is that?
+We return this simple record that includes both the value you're looking for, and a `FactoryPanelConnection`. Factory panel connection contains all the data necessary to know where and who is the panel connected that sent that data. It's useful if you want to do different things with different panels giving the same connection
+
+# Notifying
+When a panel updates his data, he can call `notifyOutputs()` to notify all output panels.
+When a panel is notified, it calls `notifiedFromInput()`. You can implement your update logic here if your panel is instant
+This can lead to infinite cycles. To avoid infinite recursion, we implemented a max amount of times a panel can be notified in the same tick. This can be changed through config, and defaults to 16!
