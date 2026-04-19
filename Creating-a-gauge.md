@@ -10,6 +10,19 @@ public class ExampleBehaviour extends AbstractPanelBehaviour {
 }
 ```
 
+# Registering
+Gauges must be registered through our special registry:
+```java
+public class MyPanels {
+  private static final DeferredRegister<PanelType<?>> REGISTER = DeferredRegister.create(DeployerRegistries.PANEL, "YOUR_MODID");
+  
+  public static final DeferredHolder<PanelType<?>, PanelType<ExampleBehaviour>> EXAMPLE = REGISTER.register("example", () -> new PanelType<>(ExampleBehaviour::new, ExampleBehaviour.class));
+
+  public static void init(IEventBus eventBus) {
+    REGISTER.register(eventBus);
+  }
+}
+
 Since the class is abstract, we must implement some first methods, so I'm gonna review them one by one
 ## GetItem
 Get item is pretty self explanatory. A gauge is not an item nor a block. Is **PART** of a block, and this method defines what item should be used for drops and display
