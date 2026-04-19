@@ -57,4 +57,4 @@ public PartialModel getModel(FactoryPanelBlock.PanelState panelState, FactoryPan
   // Your partial model here
 }
 ```
-Your panel is ready to go!
+Your panel is ready to go, you can now proceed to [Adding functionality to a gauge](Adding-functionality-to-a-gauge)
