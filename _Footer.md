@@ -1,1 +1,0 @@
-You can now check for [Adding functionality to a gauge](Adding-functionality-to-a-gauge)
