@@ -22,6 +22,7 @@ public class MyPanels {
     REGISTER.register(eventBus);
   }
 }
+```
 
 Since the class is abstract, we must implement some first methods, so I'm gonna review them one by one
 ## GetItem
