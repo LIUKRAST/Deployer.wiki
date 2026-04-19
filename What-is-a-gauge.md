@@ -7,3 +7,5 @@ Factory gauges use these connections to order items, but we generalized this con
 Some gauges might transfer redstone, while others might transfer numbers, and so on.
 This is the first core idea to understand the development of a gauge: 
 A gauge is a node that takes data, and outputs other data.
+
+You can now proceed to [Creating a gauge](Creating-a-gauge)
