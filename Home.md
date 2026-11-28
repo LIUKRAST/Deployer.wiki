@@ -35,7 +35,7 @@ Deployer is a separate mod that players install, so declare it in your `neoforge
     side = "BOTH"
 ```
 
-Deployer bundles [Constants Manager](Helpers#constants) and Compat Manager, so you get them on the classpath too.
+Deployer bundles [Constants Manager](https://github.com/LIUKRAST/ConstantsManager) and [Compat Manager](https://github.com/LIUKRAST/CompatManager), so you get them on the classpath too.
 
 # Versions and API stability
 Starting with 1.0.0, Deployer follows semantic versioning:

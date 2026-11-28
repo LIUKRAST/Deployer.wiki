@@ -9,12 +9,7 @@ ResourceLocation id = CONSTANTS.id("my_block");          // your_mod_id:my_block
 Component name = CONSTANTS.translatable("gui.title");    // key your_mod_id.gui.title
 CONSTANTS.getLogger().info("Loaded");
 ```
-The loader-independent part (ids, logger, protocol version, registry helpers, `translatable`/`literal`/`translationKey`) comes from **Constants Manager** (`net.liukrast.constants.Constants`), a tiny library bundled with Deployer. Deployer's `Constants` extends it with Create helpers: `createDeferred`, `wrapWithShiftSummary` and Catnip `LangBuilder` helpers (`langBuilder`, `blockName`, `itemName`, `fluidName`, `number`, `translate`, `text`).
-
-If you only need the constants and not Deployer, depend on Constants Manager alone and jar-in-jar it:
-```gradle
-implementation(jarJar("net.liukrast:constants_manager-1.21.1:1.0.0"))
-```
+Ids, logger, protocol version, registry helpers and `translatable`/`literal`/`translationKey` come from [Constants Manager](https://github.com/LIUKRAST/ConstantsManager), bundled with Deployer. Deployer's `Constants` adds Create helpers: `createDeferred`, `wrapWithShiftSummary` and Catnip `LangBuilder` helpers (`langBuilder`, `blockName`, `itemName`, `fluidName`, `number`, `translate`, `text`).
 
 # CreateHelpers
 Access to Create internals without mixins of your own, for example:

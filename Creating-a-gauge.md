@@ -33,6 +33,16 @@ public class MyPanels {
 }
 ```
 
+### With Registrate
+If your mod uses Registrate (like Create does), it works too: Registrate can register into any registry.
+```java
+public static final RegistryEntry<PanelType<?>, PanelType<ExampleBehaviour>> EXAMPLE =
+    REGISTRATE.simple("example", DeployerRegistries.PANEL_KEY, () -> new PanelType<>(ExampleBehaviour::new, ExampleBehaviour.class));
+
+public static final ItemEntry<PanelBlockItem> EXAMPLE_ITEM =
+    REGISTRATE.item("example", p -> new PanelBlockItem(EXAMPLE::get, p)).register();
+```
+
 ## The item
 Once the panel itself is registered, we must register an item for it:
 ```java
@@ -56,7 +66,7 @@ public class ExampleBehaviour extends AbstractPanelBehaviour {
 ```
 
 # Adding a model
-A partial model is also required for our gauge!
+A partial model is also required for our gauge! It is what players see when the gauge is placed on a block (the item keeps its normal item model).
 ```java
 @Override
 public PartialModel getModel(FactoryPanelBlock.PanelState panelState, FactoryPanelBlock.PanelType panelType) {
