@@ -20,7 +20,7 @@ Access to Create internals without mixins of your own, for example:
 Client-side registrations:
 - `registerStockKeeperTab`, `registerRedstoneRequesterTab`, `registerGaugeSlot`: see [Stock Keeper and Requester tabs](Stock-Keeper-and-Requester-tabs);
 - `registerPanelRenderer`: draw extra things on every gauge (called with the gauge, partial ticks, pose stack, buffer, light and overlay);
-- `registerPanelTicker`: run code every client tick for every gauge;
+- `registerPanelTicker`: run code every client tick for the gauge the player is looking at;
 - `registerPackageRenderer4ChainConveyor`, `registerPackageRenderer4Entity`, `registerPackageVisual4ChainConveyor`, `registerPackageVisual4Entity`: render custom packages on chain conveyors and as entities;
 - `registerSpecialHovering`, `registerSpecialGoggle`: extra tooltip and goggle information;
 - `getSelectedRequesterTab(RedstoneRequesterScreen)`: the tab open in a requester screen, or `null`.
